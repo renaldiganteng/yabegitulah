@@ -1,0 +1,22 @@
+diff --git a/node_modules/@vue/vue3-jest/lib/process.js b/node_modules/@vue/vue3-jest/lib/process.js
+index 6e4dbdb..0b213f4 100644
+--- a/node_modules/@vue/vue3-jest/lib/process.js
++++ b/node_modules/@vue/vue3-jest/lib/process.js
+@@ -129,7 +129,7 @@ function processTemplate(descriptor, filename, config) {
+     const tsconfig = getTypeScriptConfig(vueJestConfig.tsConfig)
+     if (tsconfig) {
+       const { transpileModule } = require('typescript')
+-      const { outputText } = transpileModule(result.code, { tsconfig })
++      const { outputText } = transpileModule(result.code, tsconfig)
+       return { code: outputText }
+     }
+   }
+@@ -137,7 +137,7 @@ function processTemplate(descriptor, filename, config) {
+   // babel
+   const babelify = transform(result.code, {
+     filename: 'file.js',
+-    presets: ['@babel/preset-env']
++    presets: [['@babel/preset-env', { targets: { node: 'current' }, modules: 'commonjs' }]]
+   })
+ 
+   return { code: babelify.code }
