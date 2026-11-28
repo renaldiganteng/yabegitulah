@@ -1,47 +1,59 @@
 <script setup lang="ts">
-import HelloWorld from './components/HelloWorld.vue'
-import TheWelcome from './components/TheWelcome.vue'
+const appName = 'Yabegitulah'
 </script>
 
 <template>
-  <header>
-    <img alt="Vue logo" class="logo" src="./assets/logo.svg" width="125" height="125" />
-
-    <div class="wrapper">
-      <HelloWorld msg="You did it!" />
-    </div>
-  </header>
-
-  <main>
-    <TheWelcome />
+  <main class="home-page">
+    <section class="hero">
+      <p class="eyebrow">Homepage</p>
+      <h1>Selamat datang di {{ appName }}</h1>
+      <p class="subtitle">
+        Ini adalah halaman beranda sederhana yang dibuat di branch fitur lain untuk simulasi konflik.
+      </p>
+      <button type="button" class="cta">Mulai</button>
+    </section>
   </main>
 </template>
 
 <style scoped>
-header {
-  line-height: 1.5;
+.home-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
 }
 
-.logo {
-  display: block;
-  margin: 0 auto 2rem;
+.hero {
+  max-width: 640px;
+  text-align: center;
 }
 
-@media (min-width: 1024px) {
-  header {
-    display: flex;
-    place-items: center;
-    padding-right: calc(var(--section-gap) / 2);
-  }
+.eyebrow {
+  color: hsla(160, 100%, 37%, 1);
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
 
-  .logo {
-    margin: 0 2rem 0 0;
-  }
+h1 {
+  font-size: 2.5rem;
+  line-height: 1.1;
+  color: var(--color-heading);
+  margin-bottom: 1rem;
+}
 
-  header .wrapper {
-    display: flex;
-    place-items: flex-start;
-    flex-wrap: wrap;
-  }
+.subtitle {
+  color: var(--color-text);
+  margin-bottom: 1.5rem;
+}
+
+.cta {
+  border: none;
+  border-radius: 10px;
+  padding: 0.8rem 1.25rem;
+  background: hsla(160, 100%, 37%, 1);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
 }
 </style>
