@@ -19,7 +19,7 @@ const {
         <img alt="Vue logo" class="logo" src="@/assets/logo.svg" width="56" height="56" />
         <p class="eyebrow">Selamat datang</p>
         <h1 id="login-title">Masuk ke akun Anda</h1>
-        <p class="subtitle">Silakan masukkan detail akun Anda untuk melanjutkan.</p>
+        <p class="subtitle">Silakan masukkan detail akun Anda untuk melanjutkan.!</p>
       </div>
 
       <form class="login-form" @submit.prevent="submit">
